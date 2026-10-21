@@ -216,10 +216,10 @@
 
 <script>
   // ===== 設定 =====
-  // 既存の SHIRO 無料相談 予約フォーム（shiro.ai.adviser）。差し替え可。
-  var BOOKING_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc_6NARKqJGvifQo8-t3lmFaelY_PEMdiwPwpGq0IN2Q-rtKg/viewform";
-  // 診断回答の記録＋即時結果メール＋追いかけのGAS（SHIRO診断リード Webhook / shiro.ai.adviser）。版付きデプロイv5。
-  var LEAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbwkahdScBUyhUAsZhm_-YyK1GV0qkc_lGnXUI5--rf3MOGqc1XwHTiyMJzV34vqQVQ9/exec";
+  // SHIRO 無料相談の予約ページ（さくらVPS・book.shiro-hq.com）。
+  var BOOKING_URL = "https://book.shiro-hq.com/";
+  // 診断回答の記録＋即時結果メール＋追いかけ（さくらVPS・shiro-sales）。
+  var LEAD_ENDPOINT = "https://book.shiro-hq.com/api/lead";
 
   // ===== ロジックテーブル =====
   var WEEK = {"0-2":1.5,"2-5":3.5,"5-10":7.5,"10+":12};

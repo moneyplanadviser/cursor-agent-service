@@ -720,18 +720,27 @@
 
     renderDiagnosis(items, weekHours);
 
-    // Formspree fetch送信
+    // 送信: まず SHIRO の受け口（シートに記録＋青木に通知）へ。届かなかったときだけ Formspree（通知メールが青木に届く）
     const form = document.getElementById('hiddenForm');
     const data = new FormData(form);
+    const payload = {};
+    data.forEach((v, k) => { payload[k] = v; });
 
+    let sent = false;
     try {
-      const res = await fetch(form.action, {
+      const res = await fetch('https://book.shiro-hq.com/api/hearing', {
         method: 'POST',
-        body: data,
-        headers: { 'Accept': 'application/json' }
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload)
       });
-      // 成功・失敗どちらも完了画面へ（デモ用は常に完了）
+      sent = res.ok;
     } catch (_) {}
+    if (!sent) {
+      try {
+        await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+      } catch (_) {}
+    }
+    // 成功・失敗どちらも完了画面へ
 
     // 完了画面へ
     document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
