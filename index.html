@@ -4,34 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SHIRO｜一人ビジネスに、AIの城と白い時間を。</title>
-  <link rel="icon" type="image/png" href="assets/shiro-logo-mark.png">
+  <link rel="icon" type="image/png" href="assets/world/favicon.png">
+  <!-- 動きを減らす設定でなければ、動く版にする（JavaScript が無ければ静止版のまま） -->
+  <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){document.documentElement.classList.add('world-on');}</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* 動く場面（assets/world/）と同じ世界：生成りの紙・紺の墨・明朝の見出し・真鍮の差し色・大広間の夜 */
     :root {
-      --bg: #f7f8fa;
-      --white: #ffffff;
-      --navy: #0f1f3d;
-      --navy2: #1e3a5f;
-      --muted: #6b7280;
-      --light: #e8edf5;
-      --accent: #1e3a5f;
-      --accent-soft: #eef2f8;
-      --border: #e5e7eb;
+      --paper: #fbf3e3;
+      --paper-2: #f4e7cd;
+      --paper-card: #fffaf0;
+      --ink: #16264a;
+      --ink-soft: #4f5a72;
+      --brass: #b5893b;
+      --brass-ink: #855f1f;
+      --brass-light: #e6c788;
+      --line: rgba(133, 95, 31, 0.26);
+      --line-soft: rgba(133, 95, 31, 0.16);
+      --night: #0f1b3d;
+      --night-2: #1b2b57;
+      --cream: #fdf3dc;
+      --celadon: #3f7a5a;
+      --celadon-soft: #e4efe2;
+      --navy: var(--ink);
+      --muted: var(--ink-soft);
       --radius: 999px;
       --page-max: 1280px;
-      /* accent system (2026-07 hero refresh) — coral lead + cool trio */
-      --acc: #ff6f61;
-      --acc-ink: #d64553;
-      --acc-soft: #ffece9;
-      --acc-rgb: 255,111,97;
-      --acc-cta1: #ff7a6b;
-      --acc-cta2: #f2585f;
-      --acc-cta-rgb: 240,90,95;
-      --sky-ink: #245b93;
-      --sky-soft: #e9f1fb;
-      --mint-ink: #1c7a51;
-      --mint-soft: #e6f4ec;
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      --coral1: #ff7a6b;
+      --coral2: #f2585f;
+      --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .34 0 0 0 0 .17 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     html { scroll-behavior: smooth; }
@@ -39,13 +42,15 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN",
                    "Noto Sans JP", sans-serif;
-      background: var(--bg);
-      color: var(--navy);
+      background: var(--paper) var(--paper-grain);
+      color: var(--ink);
       line-height: 1.7;
       overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
+    h1, h2, h3, .stat-card__title { word-break: auto-phrase; }
+    img { max-width: 100%; }
 
     .layout-inner {
       max-width: var(--page-max);
@@ -55,14 +60,14 @@
       box-sizing: border-box;
     }
 
-    /* ─── HEADER ─── */
+    /* ─── HEADER（紙の色にそろえる） ─── */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(247,248,250,0.92);
+      background: rgba(251, 243, 227, 0.93);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
       height: 96px;
       display: flex;
       align-items: center;
@@ -109,10 +114,12 @@
     nav { display: flex; gap: 32px; align-items: center; }
     nav a {
       font-size: 0.94rem;
-      color: var(--muted);
+      color: var(--ink-soft);
       transition: color 0.15s;
     }
-    nav a:hover { color: var(--navy); }
+    nav a:hover { color: var(--ink); }
+
+    /* ─── ボタン ─── */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -120,34 +127,93 @@
       padding: 10px 24px;
       border-radius: var(--radius);
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.15s;
       border: none;
     }
     .btn-primary {
-      background: var(--navy);
-      color: #fff;
+      background: var(--ink);
+      color: var(--cream);
+      box-shadow: inset 0 0 0 1px rgba(230, 199, 136, 0.5);
     }
-    .btn-primary:hover { background: var(--navy2); }
+    .btn-primary:hover { background: var(--night-2); }
     .btn-outline {
-      background: transparent;
-      color: var(--navy);
-      border: 1.5px solid var(--navy);
+      background: rgba(255, 250, 240, 0.7);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
     }
-    .btn-outline:hover { background: var(--accent-soft); }
+    .btn-outline:hover { background: var(--paper-2); }
     .btn-lg { padding: 16px 36px; font-size: 1rem; }
     .btn-cta {
-      background: linear-gradient(135deg, var(--acc-cta1), var(--acc-cta2));
+      background: linear-gradient(135deg, var(--coral1), var(--coral2));
       color: #fff;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(var(--acc-cta-rgb),0.30);
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(240, 90, 95, 0.32);
     }
     .btn-cta:hover {
       filter: brightness(1.04);
       transform: translateY(-1px);
-      box-shadow: 0 12px 28px rgba(var(--acc-cta-rgb),0.42);
+      box-shadow: 0 12px 28px rgba(240, 90, 95, 0.42);
     }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--coral1); outline-offset: 2px; }
+
+    /* ─── 飾りの絵（城の係・小物・雲）。差し替えは assets/world/ の同じ名前のファイルを置き換える ─── */
+    .deco { position: absolute; display: block; height: auto; pointer-events: none; user-select: none; z-index: 0; }
+    .kk { filter: drop-shadow(0 10px 12px rgba(22, 38, 74, 0.16)); }
+    .band--night .kk { filter: drop-shadow(0 0 18px rgba(255, 198, 105, 0.28)); }
+    @media (prefers-reduced-motion: no-preference) {
+      .kk--float { animation: kk-float 5.5s ease-in-out infinite; }
+      .kk--float2 { animation: kk-float 6.5s ease-in-out -2s infinite; }
+      @keyframes kk-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+    }
+
+    /* ─── 帯（全幅の背景） ─── */
+    .band { position: relative; overflow: hidden; }
+    .band > .section, .band > .hero { position: relative; z-index: 1; }
+    .band--paper2 { background: var(--paper-2) var(--paper-grain); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+    /* 大広間の夜：天守の手すりと同じ、紺に真鍮の縁 */
+    .band--night {
+      background:
+        radial-gradient(520px 340px at 8% 12%, rgba(255, 190, 90, 0.16), transparent 70%),
+        radial-gradient(620px 380px at 96% 88%, rgba(255, 190, 90, 0.12), transparent 70%),
+        linear-gradient(180deg, rgba(15, 27, 61, 0.93), rgba(15, 27, 61, 0.97)),
+        url("assets/world/s4-bg.webp") center 30% / cover no-repeat,
+        var(--night);
+      color: var(--cream);
+      border-top: 3px solid var(--brass);
+      border-bottom: 3px solid var(--brass);
+      box-shadow: inset 0 6px 0 var(--night), inset 0 7px 0 rgba(230, 199, 136, 0.5),
+                  inset 0 -6px 0 var(--night), inset 0 -7px 0 rgba(230, 199, 136, 0.5);
+    }
+
+    /* 場面5（天守の朝）からの継ぎ目：雲海から紙へ */
+    .band--sky {
+      background:
+        linear-gradient(180deg, #fcf4e4 0, rgba(252, 244, 228, 0) 340px),
+        radial-gradient(900px 420px at 90% 10%, rgba(230, 199, 136, 0.22), transparent 70%),
+        var(--paper) var(--paper-grain);
+    }
+    .seam {
+      position: relative;
+      height: 230px;
+      margin-bottom: -60px;
+      pointer-events: none;
+      background:
+        var(--seam-top),
+        linear-gradient(180deg, rgba(252, 244, 228, 0) 0%, rgba(252, 244, 228, 0.35) 45%, #fcf4e4 100%),
+        url("assets/world/s5-bg.webp") center bottom / max(100%, 1100px) auto no-repeat,
+        #f3f1ea;
+    }
+    .seam .deco { bottom: -30px; }
+    /* 静止版（JavaScript なし・動きを減らす）は場面5の言葉の下から続くので、上端を紙に溶かす */
+    .seam { --seam-top: linear-gradient(180deg, #fdf6e8 0, rgba(253, 246, 232, 0) 45%); }
+    @media (min-height: 521px), (orientation: portrait) {
+      /* 動く版は天守の手すりの真下から、同じ雲海が続く */
+      .world-on .seam { --seam-top: linear-gradient(transparent, transparent); }
+    }
+    .seam__c1 { left: -4%; width: 34%; max-width: 440px; }
+    .seam__c3 { right: -6%; width: 36%; max-width: 460px; }
 
     /* ─── HERO ─── */
     .hero {
@@ -158,84 +224,59 @@
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
       align-items: center;
-      padding: 80px 48px;
+      padding: 40px 48px 96px;
       gap: 56px;
-      overflow: hidden;
       position: relative;
     }
     .hero-left { max-width: 620px; min-width: 0; position: relative; z-index: 1; }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(760px 460px at 96% -12%, rgba(var(--acc-rgb),0.16), transparent 62%),
-        radial-gradient(680px 520px at 2% 112%, rgba(36,91,147,0.08), transparent 60%);
-    }
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      background: var(--acc-soft);
-      color: var(--acc-ink);
+      gap: 10px;
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      color: var(--ink);
       font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
       padding: 8px 16px;
       border-radius: 999px;
-      margin-bottom: 24px;
+      margin-bottom: 26px;
     }
     .hero-badge__dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--acc);
-      box-shadow: 0 0 0 4px rgba(var(--acc-rgb),0.22);
-    }
-    .hero-label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 32px;
-    }
-    .hero-label::before {
-      content: '';
-      display: block;
-      width: 32px;
-      height: 2px;
-      background: var(--navy);
+      width: 8px;
+      height: 8px;
+      background: var(--brass);
+      transform: rotate(45deg);
+      flex-shrink: 0;
     }
     .hero h1 {
-      font-size: 3.4rem;
-      font-weight: 900;
-      line-height: 1.16;
-      letter-spacing: -0.01em;
-      color: var(--navy);
-      margin-bottom: 22px;
+      font-family: var(--serif);
+      font-size: 3.3rem;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: 0.03em;
+      font-feature-settings: "palt";
+      color: var(--ink);
+      margin-bottom: 24px;
     }
     .hero h1 .hl {
-      background: linear-gradient(transparent 58%, rgba(var(--acc-rgb),0.45) 58%);
+      background: linear-gradient(transparent 64%, rgba(230, 199, 136, 0.7) 64%);
       padding: 0 3px;
-      border-radius: 2px;
     }
     .hero-sub {
       font-size: 1rem;
-      color: var(--muted);
-      line-height: 1.8;
-      margin-bottom: 40px;
+      color: var(--ink-soft);
+      line-height: 1.9;
+      margin-bottom: 36px;
       max-width: 480px;
       overflow-wrap: anywhere;
     }
+    .hero-sub b { color: var(--ink); font-weight: 800; background: linear-gradient(transparent 70%, rgba(230, 199, 136, 0.6) 70%); }
     .hero-eg { margin-bottom: 32px; }
     .hero-eg__lead {
-      font-size: 0.82rem;
-      color: var(--navy);
+      font-size: 0.84rem;
+      color: var(--ink);
       font-weight: 800;
       margin-bottom: 12px;
     }
@@ -243,12 +284,12 @@
     .eg-tag {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--navy);
-      background: #fff;
-      border: 1px solid var(--border);
+      color: var(--ink);
+      background: var(--paper-card);
+      border: 1px solid var(--line);
       padding: 7px 14px;
       border-radius: 999px;
     }
@@ -256,15 +297,15 @@
       content: "";
       width: 6px;
       height: 6px;
-      border-radius: 50%;
-      background: var(--acc);
+      transform: rotate(45deg);
+      background: var(--brass);
       flex-shrink: 0;
     }
     .hero-btns {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
     .trust-badges {
       display: flex;
@@ -274,78 +315,109 @@
     .trust-badge {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
     }
     .trust-badge::before {
       content: '✓';
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: var(--accent-soft);
-      color: var(--navy);
-      font-size: 0.65rem;
+      background: var(--ink);
+      color: var(--brass-light);
+      font-size: 0.66rem;
       font-weight: 700;
       flex-shrink: 0;
     }
 
-    /* ─── HERO SVG ─── */
+    /* 右側：和紙の札（数字のカード）に、手を振る係 */
     .hero-right {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
+      display: block;
+      align-self: center;
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      padding-top: 128px;
     }
-    .hero-shape {
-      width: 100%;
-      max-width: 520px;
+    .hero-castle { right: -64px; top: -30px; width: 250px; z-index: 0; }
+    .hero-kk { width: 100px; left: 3%; top: 8px; z-index: 2; }
+    /* 係の名札（SHIRO の相棒 ふみまる） */
+    .kk-name {
+      position: absolute;
+      left: calc(3% + 108px);
+      top: 52px;
+      z-index: 2;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 4px 10px 4px 12px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(88, 64, 22, 0.08);
     }
-    .hero-sub b { color: var(--acc-ink); font-weight: 800; }
-    .hero-right { position: relative; z-index: 1; min-width: 0; }
+    .kk-name::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      margin-top: -4px;
+      background: var(--paper-card);
+      border-left: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      transform: rotate(45deg);
+    }
+    .kk-name b { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); letter-spacing: 0.06em; margin-left: 2px; }
     .stat-card {
       width: 100%;
       max-width: 470px;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 30px 30px 24px;
-      box-shadow: 0 26px 64px rgba(15,31,61,0.12);
+      margin: 0 auto;
+      background: var(--paper-card) var(--paper-grain);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 34px 32px 26px;
+      box-shadow: 0 0 0 6px var(--paper-card), 0 0 0 7px var(--line), 0 26px 56px rgba(88, 64, 22, 0.16);
       position: relative;
       overflow: hidden;
+      z-index: 1;
     }
     .stat-card::after {
       content: "城";
       position: absolute;
       right: -14px;
       bottom: -50px;
-      font-family: "Hiragino Mincho ProN", serif;
+      font-family: var(--serif);
       font-size: 200px;
-      font-weight: 900;
+      font-weight: 700;
       line-height: 1;
-      color: rgba(15,31,61,0.035);
+      color: rgba(133, 95, 31, 0.07);
       pointer-events: none;
     }
     .stat-card__kicker {
       display: inline-block;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-weight: 800;
-      color: var(--acc-ink);
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      color: var(--brass-ink);
       margin-bottom: 6px;
       position: relative;
       z-index: 1;
     }
     .stat-card__title {
       display: block;
-      font-size: 1.04rem;
-      font-weight: 800;
-      color: var(--navy);
-      line-height: 1.5;
+      font-family: var(--serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.55;
       margin-bottom: 20px;
       position: relative;
       z-index: 1;
@@ -353,36 +425,39 @@
     .stat-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 18px;
       position: relative;
       z-index: 1;
     }
     .stat {
-      border-radius: 16px;
+      border-radius: 6px;
       padding: 18px 8px 15px;
       text-align: center;
+      border: 1px solid var(--line-soft);
     }
-    .stat--acc { background: var(--acc-soft); }
-    .stat--sky { background: var(--sky-soft); }
-    .stat--mint { background: var(--mint-soft); }
+    .stat--acc { background: #f7e9c9; }
+    .stat--sky { background: #e3e7f1; }
+    .stat--mint { background: var(--celadon-soft); }
     .stat__num {
-      font-size: 1.55rem;
-      font-weight: 900;
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      font-weight: 700;
       line-height: 1.05;
       margin-bottom: 8px;
     }
-    .stat--acc .stat__num { color: var(--acc-ink); }
-    .stat--sky .stat__num { color: var(--sky-ink); }
-    .stat--mint .stat__num { color: var(--mint-ink); }
-    .stat__label { font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
+    .stat--acc .stat__num { color: var(--brass-ink); }
+    .stat--sky .stat__num { color: var(--ink); }
+    .stat--mint .stat__num { color: var(--celadon); }
+    .stat__label { font-size: 0.72rem; color: var(--ink-soft); line-height: 1.45; }
     .stat-card__foot {
-      font-size: 0.82rem;
+      font-family: var(--serif);
+      font-size: 0.88rem;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       text-align: center;
       padding-top: 14px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed var(--line);
       position: relative;
       z-index: 1;
     }
@@ -392,134 +467,197 @@
       padding: 112px 48px;
       max-width: var(--page-max);
       margin: 0 auto;
+      position: relative;
     }
+    .section > *:not(.deco) { position: relative; z-index: 1; }
     .section-label {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--brass-ink);
       text-transform: uppercase;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .section-label::before {
       content: '';
       display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--muted);
+      width: 8px;
+      height: 8px;
+      background: var(--brass);
+      transform: rotate(45deg);
+      box-shadow: -14px 0 0 -2px var(--brass);
+      margin-left: 14px;
+    }
+    .section-label::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--brass);
+      opacity: 0.6;
     }
     h2 {
-      font-size: 2.25rem;
-      font-weight: 800;
-      line-height: 1.3;
-      letter-spacing: 0;
-      margin-bottom: 16px;
+      font-family: var(--serif);
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      font-feature-settings: "palt";
+      margin-bottom: 18px;
     }
     .section-sub {
       font-size: 1rem;
-      color: var(--muted);
-      max-width: 500px;
-      margin-bottom: 64px;
-      line-height: 1.8;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin-bottom: 60px;
+      line-height: 1.9;
     }
 
-    /* ─── DIVIDER ─── */
-    .divider { border: none; border-top: 1px solid var(--border); }
+    /* ─── 区切り：真鍮の線に菱形（係の胸の飾り） ─── */
+    .divider {
+      border: none;
+      height: 18px;
+      max-width: calc(var(--page-max) - 96px);
+      margin: 0 auto;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='18'%3E%3Cpath d='M30 1l8 8-8 8-8-8z' fill='%23b5893b'/%3E%3Cpath d='M30 5l4 4-4 4-4-4z' fill='%23fbf3e3'/%3E%3Ccircle cx='10' cy='9' r='2' fill='%23b5893b'/%3E%3Ccircle cx='50' cy='9' r='2' fill='%23b5893b'/%3E%3C/svg%3E") center / 60px 18px no-repeat,
+        linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 44%, transparent 44%, transparent 56%, var(--line) 56%, var(--line) 88%, transparent) center / 100% 1px no-repeat;
+    }
 
-    /* ─── PAIN ─── */
+    /* ─── PAIN：散らばる書類 ─── */
     .pain-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 2px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+      gap: 20px;
     }
     .pain-card {
-      background: var(--white);
-      padding: 36px 32px;
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 34px 32px 32px;
+      box-shadow: 0 1px 0 var(--line-soft), 0 14px 28px rgba(88, 64, 22, 0.07);
+      position: relative;
     }
+    .pain-card:nth-child(odd) { rotate: -0.4deg; }
+    .pain-card:nth-child(even) { rotate: 0.35deg; }
     .pain-num {
-      font-size: 0.7rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--brass);
+      line-height: 1;
+      letter-spacing: 0.04em;
       margin-bottom: 16px;
     }
-    .pain-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
-    .pain-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+    .pain-card h3 { font-family: var(--serif); font-size: 1.14rem; font-weight: 700; line-height: 1.55; margin-bottom: 10px; }
+    .pain-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.85; }
+    .pain-d1 { width: 120px; right: 2%; top: 70px; rotate: 14deg; }
+    .pain-d2 { width: 96px; right: 15%; top: 150px; rotate: -12deg; }
+    .pain-d3 { width: 62px; right: 25%; top: 72px; rotate: 10deg; }
+    .pain-d4 { width: 78px; right: 9%; top: 218px; }
 
-    /* ─── FLOW ─── */
+    /* ─── FLOW：大広間の夜で係が回す ─── */
+    .band--night .section-label { color: var(--brass-light); }
+    .band--night .section-label::before { background: var(--brass-light); box-shadow: -14px 0 0 -2px var(--brass-light); }
+    .band--night .section-label::after { background: var(--brass-light); }
+    .band--night h2 { color: var(--cream); }
+    .band--night .section-sub { color: rgba(253, 243, 220, 0.8); }
     .flow { display: flex; flex-direction: column; gap: 0; }
     .flow-item {
       display: grid;
-      grid-template-columns: 80px 1fr;
+      grid-template-columns: 96px 1fr;
       gap: 0;
-      padding: 40px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 38px 0;
+      border-bottom: 1px solid rgba(230, 199, 136, 0.22);
     }
     .flow-item:last-child { border-bottom: none; }
     .flow-num {
-      font-size: 3rem;
-      font-weight: 900;
-      color: var(--light);
-      letter-spacing: 0;
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--brass-light);
+      letter-spacing: 0.02em;
       line-height: 1;
-      padding-top: 4px;
+      padding-top: 2px;
+      text-shadow: 0 0 22px rgba(255, 190, 90, 0.35);
     }
-    .flow-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
-    .flow-body p { font-size: 0.9rem; color: var(--muted); line-height: 1.75; }
+    .flow-body h3 { font-family: var(--serif); font-size: 1.24rem; font-weight: 700; color: var(--cream); margin-bottom: 8px; }
+    .flow-body p { font-size: 0.94rem; color: rgba(253, 243, 220, 0.8); line-height: 1.9; max-width: 720px; }
+    .flow-d1 { width: 150px; right: 6%; top: 96px; }
+    .flow-d2 { width: 128px; right: 4%; bottom: 80px; }
 
-    /* ─── INCLUDES ─── */
+    /* ─── INCLUDES：封書のカード ─── */
     .includes-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
     .include-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 32px;
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 34px 32px 32px;
+      position: relative;
+      box-shadow: 0 14px 28px rgba(88, 64, 22, 0.07);
+    }
+    .include-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 30px;
+      background:
+        linear-gradient(to bottom right, transparent 49.5%, var(--line) 50%, transparent 51%) left top / 50% 100% no-repeat,
+        linear-gradient(to bottom left, transparent 49.5%, var(--line) 50%, transparent 51%) right top / 50% 100% no-repeat;
+      opacity: 0.8;
+      pointer-events: none;
     }
     .include-num {
-      font-size: 0.7rem;
-      color: var(--muted);
+      font-family: var(--serif);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brass-ink);
       letter-spacing: 0.08em;
-      margin-bottom: 12px;
+      margin: 8px 0 12px;
     }
-    .include-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-    .include-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+    .include-card h3 { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.6; margin-bottom: 8px; }
+    .include-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.85; }
+    .inc-d1 { width: 132px; right: 5%; top: 84px; }
 
     /* ─── TARGET ─── */
-    .target-list { list-style: none; display: flex; flex-direction: column; }
+    .target-list { list-style: none; display: flex; flex-direction: column; max-width: 860px; }
     .target-item {
       display: flex;
       align-items: flex-start;
       gap: 20px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
     }
-    .target-item:first-child { border-top: 1px solid var(--border); }
+    .target-item:first-child { border-top: 1px solid var(--line); }
     .target-check {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: var(--navy);
-      color: #fff;
+      background: var(--ink);
+      color: var(--brass-light);
+      box-shadow: 0 0 0 3px var(--paper-2), 0 0 0 4px var(--brass);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 700;
       flex-shrink: 0;
-      margin-top: 2px;
+      margin-top: 1px;
     }
-    .target-item span { font-size: 0.95rem; line-height: 1.7; }
+    .target-item span { font-size: 1rem; line-height: 1.75; }
+    .tgt-d1 { width: 140px; right: 7%; top: 110px; }
 
-    /* ─── PRICE ─── */
+    /* ─── PRICE（読みやすさを最優先） ─── */
     .price-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -527,111 +665,123 @@
       align-items: stretch;
     }
     .plan-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
       padding: 40px 32px;
       display: flex;
       flex-direction: column;
       position: relative;
+      box-shadow: 0 14px 30px rgba(88, 64, 22, 0.08);
     }
     .plan-card--featured {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-      box-shadow: 0 18px 40px rgba(15,31,61,0.18);
+      background:
+        radial-gradient(360px 220px at 50% 0%, rgba(255, 190, 90, 0.16), transparent 70%),
+        var(--night);
+      color: var(--cream);
+      border: 1.5px solid var(--brass);
+      box-shadow: inset 0 0 0 5px var(--night), inset 0 0 0 6px rgba(230, 199, 136, 0.45), 0 22px 44px rgba(15, 27, 61, 0.28);
     }
     .plan-badge {
       position: absolute;
-      top: -13px;
+      top: -14px;
       left: 50%;
       transform: translateX(-50%);
-      background: #3b5998;
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 5px 16px;
+      background: linear-gradient(180deg, #e9c77f, #c49440);
+      color: var(--night);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 5px 18px;
       border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(15, 27, 61, 0.22);
     }
     .plan-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      margin-bottom: 18px;
+      font-family: var(--serif);
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
+    .plan-card--featured .plan-name { border-bottom-color: rgba(230, 199, 136, 0.35); }
     .plan-price {
-      font-size: 2.2rem;
-      font-weight: 900;
-      letter-spacing: 0;
+      font-family: var(--serif);
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       line-height: 1.1;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .plan-price small {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
       font-size: 0.95rem;
       font-weight: 600;
-      opacity: 0.7;
+      opacity: 0.75;
       margin-left: 2px;
     }
     .plan-period {
-      font-size: 0.78rem;
-      opacity: 0.6;
-      margin-bottom: 28px;
+      font-size: 0.8rem;
+      opacity: 0.72;
+      margin-bottom: 26px;
     }
     .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; flex: 1; }
     .plan-features li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.875rem;
-      line-height: 1.5;
+      font-size: 0.92rem;
+      line-height: 1.55;
     }
     .plan-features li::before {
       content: '✓';
-      color: #3b5998;
+      color: var(--brass-ink);
       font-weight: 700;
       flex-shrink: 0;
     }
-    .plan-card--featured .plan-features li::before { color: #8fb0e8; }
-    /* 含まれない項目（×表記） */
-    .plan-features li.off { opacity: 0.5; }
-    .plan-features li.off::before { content: '✕'; color: var(--muted); }
-    .plan-card--featured .plan-features li.off::before { color: rgba(255,255,255,0.55); }
-    /* プランの決め手（ハイライト） */
+    .plan-card--featured .plan-features li::before { color: var(--brass-light); }
+    .plan-features li.off { opacity: 0.55; }
+    .plan-features li.off::before { content: '✕'; color: var(--ink-soft); }
+    .plan-card--featured .plan-features li.off::before { color: rgba(253, 243, 220, 0.55); }
     .plan-features li.key {
       font-weight: 700;
-      background: rgba(59,89,152,0.10);
-      border-radius: 8px;
+      background: #f6e8c8;
+      border-radius: 4px;
       padding: 7px 10px;
       margin: -3px -6px;
     }
-    .plan-card--featured .plan-features li.key { background: rgba(255,255,255,0.15); }
+    .plan-card--featured .plan-features li.key { background: rgba(230, 199, 136, 0.18); }
+    .plan-card--featured .btn { background: var(--cream) !important; box-shadow: 0 0 0 1px var(--brass-light); }
     .plan-note {
       text-align: center;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 40px;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 44px;
     }
     .trial-cta {
-      margin: 24px auto 0;
+      margin: 18px auto 0;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px 16px;
       flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: var(--muted);
+      font-size: 0.86rem;
+      color: var(--ink-soft);
     }
     .trial-cta a {
-      color: var(--navy);
-      font-weight: 600;
+      color: var(--ink);
+      font-weight: 700;
       text-decoration: underline;
-      text-underline-offset: 3px;
-      text-decoration-color: var(--border);
+      text-underline-offset: 4px;
+      text-decoration-color: var(--brass);
       transition: text-decoration-color 0.15s;
     }
-    .trial-cta a:hover { text-decoration-color: var(--navy); }
+    .trial-cta a:hover { text-decoration-color: var(--ink); }
+    .price-d1 { width: 128px; right: 6%; top: 70px; }
 
     /* ─── PROFILE ─── */
     .profile-wrap {
@@ -640,102 +790,217 @@
       gap: 40px;
       align-items: start;
       padding: 48px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--paper-card) var(--paper-grain);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 0 0 0 6px var(--paper-card), 0 0 0 7px var(--line), 0 18px 40px rgba(88, 64, 22, 0.1);
     }
     .profile-avatar {
-      width: 96px;
-      height: 96px;
+      width: 104px;
+      height: 104px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
-      border: 3px solid var(--white);
-      box-shadow: 0 4px 16px rgba(15,31,61,0.18);
+      border: 3px solid var(--paper-card);
+      box-shadow: 0 0 0 2px var(--brass), 0 6px 16px rgba(15, 31, 61, 0.18);
     }
-    .profile-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; }
-    .profile-role { font-size: 0.8rem; color: var(--muted); margin-bottom: 20px; }
-    .profile-bio { font-size: 0.9rem; color: var(--muted); line-height: 1.85; }
+    .profile-name { font-family: var(--serif); font-size: 1.36rem; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 4px; }
+    .profile-role { font-size: 0.82rem; color: var(--brass-ink); font-weight: 700; margin-bottom: 20px; }
+    .profile-bio { font-size: 0.94rem; color: var(--ink-soft); line-height: 1.95; }
+    .prof-d1 { width: 110px; right: 6%; top: 84px; }
 
-    /* ─── VISION RIBBON（重複を避け1行のみ） ─── */
+    /* ─── VISION：大広間の夜に一行 ─── */
     .vision-ribbon {
-      background: var(--navy);
-      color: #fff;
-      padding: 56px 24px;
+      padding: 76px 24px;
       text-align: center;
     }
     .vision-ribbon .layout-inner {
       padding: 0 24px;
+      position: relative;
+      z-index: 1;
     }
     .vision-ribbon p {
       margin: 0;
-      font-size: 1.1rem;
-      font-weight: 600;
-      opacity: 0.92;
-      line-height: 1.65;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-feature-settings: "palt";
+      color: var(--cream);
+      line-height: 1.75;
       max-width: 36em;
       margin-left: auto;
       margin-right: auto;
+      text-shadow: 0 0 24px rgba(255, 190, 90, 0.25);
     }
+    .vis-d1 { width: 104px; left: 7%; top: calc(50% - 56px); }
+    .vis-d2 { width: 92px; right: 7%; top: calc(50% - 30px); }
 
-    /* ─── CTA ─── */
+    /* ─── CTA：天守の白い朝に戻る ─── */
     .cta-wrap {
       text-align: center;
-      padding: 112px 24px;
-      background: var(--white);
+      padding: 112px 24px 190px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(800px 360px at 50% 0%, rgba(230, 199, 136, 0.28), transparent 70%),
+        linear-gradient(180deg, #fcf4e4, #f7ead2 70%, #eef0ee);
     }
     .cta-wrap .layout-inner {
       padding: 0 24px;
+      position: relative;
+      z-index: 1;
     }
-    .cta-wrap h2 { margin-bottom: 16px; }
-    .cta-wrap p { color: var(--muted); max-width: 400px; margin: 0 auto 40px; font-size: 0.95rem; line-height: 1.8; }
+    .cta-wrap h2 { margin-bottom: 18px; }
+    .cta-wrap p { color: var(--ink-soft); max-width: 420px; margin: 0 auto 40px; font-size: 0.98rem; line-height: 1.95; }
     .cta-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cta-wrap .btn-primary {
+      background: linear-gradient(135deg, var(--coral1), var(--coral2));
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(240, 90, 95, 0.32);
+    }
+    .cta-c1 { left: -8%; bottom: -36px; width: 52%; max-width: 640px; }
+    .cta-c2 { right: -10%; bottom: -46px; width: 56%; max-width: 680px; }
+    .cta-c3 { left: 30%; bottom: -70px; width: 44%; max-width: 560px; }
+    .cta-d1 { width: 92px; left: calc(50% - 250px); bottom: 54px; z-index: 1; }
+    .cta-d2 { width: 92px; right: calc(50% - 250px); bottom: 50px; z-index: 1; }
 
     /* ─── FOOTER ─── */
     footer {
-      border-top: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 0.8rem;
+      color: rgba(253, 243, 220, 0.78);
+      background: var(--night);
+      border-top: 3px solid var(--brass);
+      position: relative;
     }
     .footer-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 32px 48px;
+      padding: 30px 48px;
       max-width: var(--page-max);
       margin: 0 auto;
+      position: relative;
     }
+    footer .logo {
+      background: var(--paper);
+      border-radius: 6px;
+      padding: 6px 12px;
+      box-shadow: 0 0 0 1px var(--brass);
+    }
+    .foot-d1 { width: 64px; left: calc(50% - 32px); top: -52px; z-index: 1; }
 
+    /* 右の列が細い幅では、ふみまるの札を係の下に置く */
+    @media (max-width: 1200px) {
+      .kk-name::before { left: 24px; top: -5px; margin-top: 0; border-left: 1px solid var(--line); border-bottom: none; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 1200px) and (min-width: 769px) {
+      .hero-kk { width: 84px; left: 3%; top: 6px; }
+      .kk-name { left: 3%; top: 112px; }
+      .hero-castle { width: min(250px, 48%); }
+      .hero-right { padding-top: 164px; }
+    }
+    @media (max-width: 1100px) {
+      .pain-d1, .pain-d2, .pain-d3, .pain-d4 { display: none; }
+    }
     @media (max-width: 768px) {
       .header-bar { padding: 0 24px; }
       nav { display: none; }
       .header-bar > .btn { display: none; }
-      .hero { display: flex; flex-direction: column; align-items: stretch; padding: 52px 22px; min-height: auto; gap: 34px; }
+      .seam { height: 150px; margin-bottom: -40px; background-size: auto, auto, 820px auto, auto; }
+      .seam .deco { bottom: -18px; }
+      .seam__c1 { width: 62%; left: -16%; }
+      .seam__c3 { width: 64%; right: -20%; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; padding: 36px 22px 72px; min-height: auto; gap: 30px; }
       .hero-left, .hero-right { width: 100%; max-width: 100%; min-width: 0; }
-      .stat-card { max-width: 100%; padding: 24px 20px 20px; }
-      .stat { padding: 14px 6px 12px; }
-      .stat__num { font-size: 1.4rem; }
-      .hero h1 { font-size: 2.2rem; }
-      .hero-sub { width: 100%; font-size: 0.95rem; max-width: 100%; }
-      h2 { font-size: 1.8rem; }
-      .section { padding: 72px 24px; }
-      .pain-grid { grid-template-columns: 1fr; }
-      .includes-grid { grid-template-columns: 1fr; }
-      .price-grid { grid-template-columns: 1fr; }
+      .hero-right { padding-top: 154px; }
+      .hero-castle { width: min(170px, 42vw); right: -20px; top: -14px; }
+      .hero-kk { width: 76px; left: 2%; top: 4px; }
+      .kk-name { left: 2%; top: 96px; font-size: 0.74rem; }
+      .stat-card { max-width: 100%; padding: 26px 18px 20px; }
+      .stat { padding: 14px 4px 12px; }
+      .stat__num { font-size: 1.36rem; }
+      .hero h1 { font-size: 2.08rem; line-height: 1.42; }
+      .hero-sub { width: 100%; font-size: 0.96rem; max-width: 100%; }
+      h2 { font-size: 1.74rem; }
+      .section { padding: 76px 22px; }
+      .section-sub { margin-bottom: 44px; }
+      .pain-grid { grid-template-columns: 1fr; gap: 16px; }
+      .pain-card { padding: 28px 24px; }
+      .includes-grid { grid-template-columns: 1fr; gap: 18px; }
+      .include-card { padding: 30px 24px 28px; }
+      .price-grid { grid-template-columns: 1fr; gap: 28px; }
+      .plan-card { padding: 36px 26px; }
       .plan-card--featured { order: -1; }
-      .profile-wrap { grid-template-columns: 1fr; }
-      .footer-bar { flex-direction: column; gap: 8px; padding: 24px; }
+      .profile-wrap { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; }
+      .flow-item { grid-template-columns: 64px 1fr; padding: 30px 0; }
+      .flow-num { font-size: 2.1rem; }
+      /* 狭い画面では係を見出しの右上に小さく */
+      .flow-d1 { width: 80px; right: 14px; top: 18px; }
+      .flow-d2 { display: none; }
+      .inc-d1, .tgt-d1, .price-d1, .prof-d1 { width: 76px; right: 14px; top: 16px; }
+      .vision-ribbon { padding: 116px 22px 64px; }
+      .vision-ribbon p { font-size: 1.2rem; }
+      .vis-d1 { width: 70px; left: calc(50% - 90px); top: 28px; }
+      .vis-d2 { width: 64px; right: calc(50% - 90px); top: 44px; }
+      .cta-wrap { padding: 84px 22px 170px; }
+      .cta-d1 { width: 74px; left: calc(50% - 120px); bottom: 50px; }
+      .cta-d2 { width: 74px; right: calc(50% - 120px); bottom: 46px; }
+      .cta-c1 { width: 80%; left: -26%; }
+      .cta-c2 { width: 86%; right: -34%; }
+      .cta-c3 { width: 70%; left: 16%; }
+      .footer-bar { flex-direction: column; gap: 12px; padding: 34px 24px 26px; }
+      .foot-d1 { display: none; }
     }
+
+    /* ─── 動く場面の下 ─── */
+    #top { scroll-margin-top: 96px; }
+    #top:focus { outline: none; }
+
+    /* ─── ほかの事業 ─── */
+    .more-grid { margin-top: 40px; }
+    .more-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .more-card h3 { font-size: 1.3rem; letter-spacing: 0.04em; margin-bottom: 0; }
+    .more-card .more-note { font-size: 0.8rem; color: var(--brass-ink); }
+    .more-card .btn { margin-top: auto; }
+    .more-media { position: relative; width: 100%; margin: 0 0 6px; }
+    .more-media img, .more-media video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--paper-2);
+    }
+    .more-media video { aspect-ratio: 16 / 9; }
+    .more-media figcaption {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(255, 250, 240, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 10px;
+      pointer-events: none;
+    }
+    .more-d1 { width: 120px; right: 6%; top: 74px; }
+    @media (max-width: 768px) { .more-d1 { width: 76px; right: 14px; top: 16px; } }
   </style>
+  <link rel="stylesheet" href="assets/world/world.css">
 </head>
 <body>
 
 <!-- HEADER: 常にシンボルのみ= logo に加えて logo--mark-only ／ 狭い幅で自動シンボル= logo--mark-only-sm（任意で削除可） -->
 <header>
   <div class="layout-inner header-bar">
-    <a class="logo logo--mark-only-sm" href="#top" aria-label="SHIRO トップへ">
-      <img class="logo__full" src="assets/shiro-logo-ai-signal.png" alt="SHIRO" width="320" height="64" decoding="async">
-      <img class="logo__mark" src="assets/shiro-logo-mark.png" alt="" width="64" height="64" decoding="async" aria-hidden="true">
+    <a class="logo logo--mark-only-sm" href="#world" aria-label="SHIRO トップへ">
+      <img class="logo__full" src="assets/world/logo-full.webp" alt="SHIRO" width="320" height="64" decoding="async">
+      <img class="logo__mark" src="assets/world/logo-mark.webp" alt="" width="64" height="64" decoding="async" aria-hidden="true">
     </a>
     <nav>
       <a href="#pain">課題</a>
@@ -748,7 +1013,60 @@
   </div>
 </header>
 
-<!-- HERO -->
+<!-- 動くHP：5場面。言葉は HTML、動く層は assets/world/world.js が足す -->
+<section class="world" id="world" aria-label="SHIRO の世界">
+  <div class="world__stage">
+    <div class="world__tools">
+      <a class="world__skip" href="#top">飛ばして本文へ</a>
+      <button type="button" class="world__sound" aria-pressed="false" hidden>音を出す</button>
+    </div>
+    <div class="scene scene--1">
+      <figure class="scene__still"><img src="assets/world/still-1.webp" alt="朝の机。舞う書類と通知に囲まれて、帽子の男性が頭をかいている" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <div class="scene__layers" aria-hidden="true"></div>
+      <div class="scene__text">
+        <p class="scene__copy">その仕事、<br>一人で抱えていませんか。</p>
+      </div>
+    </div>
+    <div class="scene scene--2">
+      <figure class="scene__still"><img src="assets/world/still-2.webp" alt="雲の中を、帽子の男性と城の係が書類と一緒に奥の光へ飛んでいく" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <div class="scene__layers" aria-hidden="true"></div>
+      <div class="scene__text">
+        <p class="scene__copy">仕組みで、軽くする。</p>
+      </div>
+    </div>
+    <div class="scene scene--3">
+      <figure class="scene__still"><img src="assets/world/still-3.webp" alt="空に浮かぶ白い城。帽子の男性と城の係が開いた門へ案内している" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <div class="scene__layers" aria-hidden="true"></div>
+      <div class="scene__text">
+        <p class="scene__copy">ここは、AIの城。</p>
+      </div>
+    </div>
+    <div class="scene scene--4">
+      <figure class="scene__still"><img src="assets/world/still-4.webp" alt="城の大広間で、たくさんの城の係が手紙や帳簿の仕事をしている" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <div class="scene__layers" aria-hidden="true"></div>
+      <div class="scene__text">
+        <p class="scene__copy">秘書も、経理も、<br class="world__br">調査も、発信も。<br>城の係が手分けする。</p>
+      </div>
+    </div>
+    <div class="scene scene--5">
+      <figure class="scene__still"><img src="assets/world/still-5.webp" alt="天守の白い朝。雲海を背に、帽子の男性が城の係とお茶を飲んでいる" width="1280" height="720" loading="lazy" decoding="async"></figure>
+      <div class="scene__layers" aria-hidden="true"></div>
+      <div class="scene__text">
+        <p class="scene__copy">一人ビジネスに、<br>AIの城と白い時間を。</p>
+        <a class="world__apply" href="hearing.html">無料相談を申し込む</a>
+      </div>
+    </div>
+    <div class="world__flash" aria-hidden="true"></div>
+    <div class="world__hint" aria-hidden="true">スクロールで進む ↓</div>
+  </div>
+</section>
+
+<!-- HERO：場面5（天守の朝）の雲海から、紙の本文へ続く -->
+<div class="band band--sky">
+  <div class="seam" aria-hidden="true">
+    <img class="deco seam__c1" src="assets/world/cloud1.webp" alt="" width="688" height="324" loading="lazy" decoding="async">
+    <img class="deco seam__c3" src="assets/world/cloud2.webp" alt="" width="720" height="273" loading="lazy" decoding="async">
+  </div>
 <div class="hero" id="top">
   <div class="hero-left">
     <div class="hero-badge"><span class="hero-badge__dot"></span>1day1minutes ・ 1日1分の自動化から</div>
@@ -778,6 +1096,9 @@
     </div>
   </div>
   <div class="hero-right">
+    <img class="deco hero-castle" src="assets/world/s3-castle.webp" alt="" width="1100" height="692" loading="lazy" decoding="async">
+    <img class="deco kk kk--float hero-kk" src="assets/world/k-fumimaru.webp" alt="" width="340" height="404" loading="lazy" decoding="async">
+    <p class="kk-name">SHIROの相棒 <b>ふみまる</b></p>
     <div class="stat-card">
       <span class="stat-card__kicker">つもる、余白。</span>
       <span class="stat-card__title">1日1分の自動化を、積み上げていくと。</span>
@@ -790,11 +1111,16 @@
     </div>
   </div>
 </div>
+</div>
 
 <hr class="divider">
 
-<!-- PAIN -->
+<!-- PAIN：舞う書類 -->
 <div class="section" id="pain">
+  <img class="deco pain-d1" src="assets/world/i-paper1.webp" alt="" width="272" height="244" loading="lazy" decoding="async">
+  <img class="deco pain-d2" src="assets/world/i-env1.webp" alt="" width="256" height="200" loading="lazy" decoding="async">
+  <img class="deco pain-d3" src="assets/world/i-note-y.webp" alt="" width="148" height="144" loading="lazy" decoding="async">
+  <img class="deco pain-d4" src="assets/world/i-bell.webp" alt="" width="212" height="220" loading="lazy" decoding="async">
   <div class="section-label">PROBLEM</div>
   <h2>こんな悩み、<br>ありませんか？</h2>
   <p class="section-sub">一人で事業を回していると、考える仕事よりも、片づける仕事に時間を取られていく。</p>
@@ -822,10 +1148,11 @@
   </div>
 </div>
 
-<hr class="divider">
-
-<!-- FLOW -->
+<!-- FLOW：大広間の夜 -->
+<div class="band band--night">
 <div class="section" id="flow">
+  <img class="deco kk kk--float flow-d1" src="assets/world/k-lantern.webp" alt="" width="360" height="367" loading="lazy" decoding="async">
+  <img class="deco kk kk--float2 flow-d2" src="assets/world/k-carry.webp" alt="" width="340" height="408" loading="lazy" decoding="async">
   <div class="section-label">SOLUTION</div>
   <h2>仕事の流れを整え、<br>AIが支える形に変える。</h2>
   <p class="section-sub">最初に作るのは、派手なツールではなく、あなたの事業を毎日少し軽くする仕組みです。</p>
@@ -860,11 +1187,11 @@
     </div>
   </div>
 </div>
-
-<hr class="divider">
+</div>
 
 <!-- INCLUDES -->
 <div class="section">
+  <img class="deco kk kk--float inc-d1" src="assets/world/k-scroll.webp" alt="" width="332" height="424" loading="lazy" decoding="async">
   <div class="section-label">INCLUDES</div>
   <h2>提供内容</h2>
   <p class="section-sub">月2回の画面共有・チャット・テンプレートを組み合わせて、3ヶ月伴走します。</p>
@@ -892,10 +1219,10 @@
   </div>
 </div>
 
-<hr class="divider">
-
 <!-- TARGET -->
+<div class="band band--paper2">
 <div class="section">
+  <img class="deco kk kk--float tgt-d1" src="assets/world/k-look.webp" alt="" width="336" height="416" loading="lazy" decoding="async">
   <div class="section-label">FOR WHOM</div>
   <h2>こんな方へ。</h2>
   <p class="section-sub">副業・起業家・フリーランスの方に特に向いています。</p>
@@ -922,11 +1249,11 @@
     </li>
   </ul>
 </div>
-
-<hr class="divider">
+</div>
 
 <!-- PRICE -->
 <div class="section" id="price">
+  <img class="deco kk kk--float price-d1" src="assets/world/k-abacus.webp" alt="" width="344" height="424" loading="lazy" decoding="async">
   <div class="section-label">PRICE</div>
   <h2>業務エージェント構築 料金プラン</h2>
   <p class="section-sub">Cursor / Claude Code を使った実装伴走です。まずは3ヶ月で、自分の業務に使える仕組みを1つ作ります。</p>
@@ -984,12 +1311,46 @@
 
 <hr class="divider">
 
+<!-- ほかの事業 -->
+<div class="section" id="more">
+  <img class="deco kk kk--float more-d1" src="assets/world/k-call.webp" alt="" width="360" height="371" loading="lazy" decoding="async">
+  <div class="section-label">OTHER SERVICES</div>
+  <h2>ほかの事業</h2>
+  <div class="includes-grid more-grid">
+    <div class="include-card more-card">
+      <figure class="more-media">
+        <img src="assets/world/sample-temaru.webp" alt="temaru の画面のイメージ。出品の予定の一覧（商品名と金額は架空）" width="1200" height="760" loading="lazy" decoding="async">
+        <figcaption>サンプル（イメージ）</figcaption>
+      </figure>
+      <h3>temaru</h3>
+      <p>BUYMAの出品作業を軽くする、自動出品ツールです。商品情報を取り込むと、BUYMA公式APIを使って出品します。パソコンは閉じたままで大丈夫です。</p>
+      <p class="more-note">temaru は BUYMA の公式サービスではありません。</p>
+      <a class="btn btn-outline btn-lg" href="https://temaru.shiro-hq.com/">temaru を見る →</a>
+    </div>
+    <div class="include-card more-card">
+      <figure class="more-media">
+        <video class="more-video" muted loop playsinline preload="none" controls poster="assets/world/sample-video-poster.webp" width="960" height="540" aria-label="動画制作のサンプル。空に浮かぶ白い城の前を、ふみまるが手紙を持って飛ぶ（音なし）">
+          <source src="assets/world/sample-video.mp4" type="video/mp4">
+        </video>
+        <figcaption>サンプル（イメージ）</figcaption>
+      </figure>
+      <h3>動画制作</h3>
+      <p>伝えたいことを整理して、動画のかたちにするお手伝いをします。作りたいものがまだ固まっていなくても大丈夫です。まずは無料相談でお聞かせください。</p>
+      <p class="more-note">手作業の欄には『動画の相談』と書いてください。</p>
+      <a class="btn btn-outline btn-lg" href="hearing.html">無料相談を申し込む →</a>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
 <!-- PROFILE -->
 <div class="section" id="profile">
+  <img class="deco kk kk--float prof-d1" src="assets/world/k-fumimaru-tea.webp" alt="" width="316" height="424" loading="lazy" decoding="async">
   <div class="section-label">PROFILE</div>
   <h2>担当者紹介</h2>
   <div class="profile-wrap">
-    <img class="profile-avatar" src="assets/aoki-profile.png" alt="青木翼" width="96" height="96" decoding="async">
+    <img class="profile-avatar" src="assets/world/profile.webp" alt="青木翼" width="96" height="96" loading="lazy" decoding="async">
     <div>
       <div class="profile-name">青木翼</div>
       <div class="profile-role">組み込みソフトウェアエンジニア 9年以上 · SHIRO 代表</div>
@@ -1003,7 +1364,9 @@
 </div>
 
 <!-- VISION（本文はヒーローへ。ここは締めの一行のみ） -->
-<div class="vision-ribbon" id="vision">
+<div class="vision-ribbon band band--night" id="vision">
+  <img class="deco kk kk--float vis-d1" src="assets/world/k-fumimaru-fly.webp" alt="" width="385" height="392" loading="lazy" decoding="async">
+  <img class="deco kk kk--float2 vis-d2" src="assets/world/i-env2.webp" alt="" width="228" height="172" loading="lazy" decoding="async">
   <div class="layout-inner">
     <p>誰とも同じでない、あなただけのAI会社をつくる。</p>
   </div>
@@ -1011,6 +1374,11 @@
 
 <!-- CTA -->
 <div class="cta-wrap" id="cta">
+  <img class="deco cta-c1" src="assets/world/cloud4.webp" alt="" width="720" height="315" loading="lazy" decoding="async">
+  <img class="deco cta-c3" src="assets/world/cloud1.webp" alt="" width="688" height="324" loading="lazy" decoding="async">
+  <img class="deco cta-c2" src="assets/world/cloud2.webp" alt="" width="720" height="273" loading="lazy" decoding="async">
+  <img class="deco kk kk--float cta-d1" src="assets/world/k-bow.webp" alt="" width="320" height="408" loading="lazy" decoding="async">
+  <img class="deco kk kk--float2 cta-d2" src="assets/world/k-fumimaru.webp" alt="" width="340" height="404" loading="lazy" decoding="async">
   <div class="layout-inner">
     <h2>一人で抱えている仕事を、整理しませんか？</h2>
     <p>あなたの事業に合った業務の流れを見直し、AIが支える仕組みに変えていきます。<br>まずは3ヶ月で、毎日使える1つを一緒に作ります。</p>
@@ -1023,14 +1391,17 @@
 
 <!-- FOOTER -->
 <footer>
+  <img class="deco kk foot-d1" src="assets/world/k-fumimaru-doze.webp" alt="" width="376" height="404" loading="lazy" decoding="async">
   <div class="layout-inner footer-bar">
-    <a class="logo logo--mark-only-sm" href="#top" aria-label="SHIRO トップへ">
-      <img class="logo__full" src="assets/shiro-logo-ai-signal.png" alt="SHIRO" width="320" height="64" decoding="async">
-      <img class="logo__mark" src="assets/shiro-logo-mark.png" alt="" width="64" height="64" decoding="async" aria-hidden="true">
+    <a class="logo logo--mark-only-sm" href="#world" aria-label="SHIRO トップへ">
+      <img class="logo__full" src="assets/world/logo-full.webp" alt="SHIRO" width="320" height="64" decoding="async">
+      <img class="logo__mark" src="assets/world/logo-mark.webp" alt="" width="64" height="64" decoding="async" aria-hidden="true">
     </a>
     <div>&copy; 2026 青木翼 · All rights reserved.</div>
   </div>
 </footer>
 
+<script src="assets/world/more.js" defer></script>
+<script src="assets/world/world.js" defer onerror="document.documentElement.classList.remove('world-on')"></script>
 </body>
 </html>

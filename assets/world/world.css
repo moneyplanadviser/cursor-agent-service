@@ -1,0 +1,186 @@
+/* SHIRO の「動くHP」。
+   既定（JavaScript なし・「動きを減らす」）は、絵と言葉が上から順に並ぶ静止版。
+   <html class="world-on"> が付いたときだけ、1つの画面に固定してスクロールで進む。 */
+
+.world {
+  --world-head: 96px;
+  --world-ink: #16264a;
+  --world-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  position: relative;
+  background: #fdf6e8;
+  color: var(--world-ink);
+}
+.world__tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+}
+.world__tools a,
+.world__tools button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #16264a;
+  background: rgba(255, 253, 247, 0.9);
+  border: 1px solid rgba(22, 38, 74, 0.28);
+  border-radius: 999px;
+  padding: 0 16px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.world__tools button[hidden] { display: none; }
+.world__tools button[aria-pressed="true"] { background: #16264a; color: #fff; border-color: #fff; }
+.world__tools :focus-visible,
+.world__apply:focus-visible { outline: 3px solid #ff6f61; outline-offset: 2px; }
+
+.scene { position: relative; text-align: center; }
+.scene__still { margin: 0 auto; max-width: 1280px; }
+.scene__still img { display: block; width: 100%; height: auto; }
+.scene__text { padding: 24px 20px 40px; }
+.scene__copy {
+  font-family: var(--world-serif);
+  font-size: clamp(1.45rem, 6.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt";
+}
+.scene--4 { background: #0f1b3d; color: #fdf3dc; }
+@media (min-width: 760px) { .world__br { display: none; } }
+.world__apply {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 18px;
+  padding: 16px 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff7a6b, #f2585f);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 10px 24px rgba(240, 90, 95, 0.34);
+}
+.scene__layers, .world__flash, .world__hint { display: none; }
+
+/* ── 動く版（高さが足りない横向きの画面では当てず、静止版のまま） ── */
+@media (min-height: 521px), (orientation: portrait) {
+  .world-on .world { height: calc(100vh - var(--world-head) + 600vh); }
+  .world-on .world__stage {
+    position: sticky;
+    top: var(--world-head);
+    height: calc(100vh - var(--world-head));
+    height: calc(100dvh - var(--world-head));
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .world-on .world__tools { position: absolute; top: 0; right: 0; z-index: 30; }
+  .world-on .scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .world-on .scene--1 { opacity: 1; visibility: visible; background: #fbf0db; }
+  .world-on .scene--2 { background: #e8eef0; }
+  .world-on .scene--3 { background: #c9def6; }
+  .world-on .scene--4 { background: #0f1b3d; }
+  .world-on .scene--5 { background: #fcf4e4; }
+  .world-on .scene__still { display: none; }
+  .world-on .scene__layers { display: block; position: absolute; inset: 0; z-index: 1; }
+  .world-on .scene__text {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: max(64px, 7%);
+    top: min(max(64px, 7%), 8%);
+    padding: 0 16px;
+    pointer-events: none;
+  }
+  .world-on .scene__copy {
+    font-size: clamp(1.25rem, min(6.4vw, calc((100vh - var(--world-head)) * 0.06)), 3rem);
+    font-size: clamp(1.25rem, min(6.4vw, calc((100dvh - var(--world-head)) * 0.06)), 3rem);
+  }
+  .world-on .world__apply {
+    margin-top: min(18px, 2.4vh);
+    padding: clamp(10px, 2vh, 16px) clamp(24px, 4vh, 34px);
+  }
+  .world-on .scene__copy { text-shadow: 0 0 6px #fdf6e8, 0 0 18px #fdf6e8, 0 0 34px #fdf6e8; }
+  .world-on .scene--4 .scene__copy { text-shadow: 0 0 6px #0f1b3d, 0 0 18px #0f1b3d, 0 0 34px #0f1b3d; }
+  .world-on .scene--3 .scene__copy { text-shadow: 0 0 6px #eaf3fd, 0 0 18px #eaf3fd, 0 0 30px #eaf3fd; }
+  .world-on .world__apply { pointer-events: auto; }
+
+  .wl {
+    position: absolute;
+    left: 0;
+    top: 0;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .wl > img { display: block; width: 100%; height: 100%; max-width: none; }
+  .wl--bg > img { object-fit: cover; }
+  .wl--blur > img { filter: blur(3px); }
+  .wl__part { position: absolute; max-width: none; }
+  .wl > .wl__mirror { position: absolute; top: 0; width: 100%; height: 100%; transform: scaleX(-1); }
+  .wl__mirror--l { left: -100%; }
+  .wl__mirror--r { left: 100%; }
+  .wl--scrim {
+    inset: 0 0 auto 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(rgba(15, 27, 61, 0.96) 0%, rgba(15, 27, 61, 0.86) 48%, rgba(15, 27, 61, 0) 100%);
+  }
+  .wl--glow {
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 214, 132, 0.95), rgba(255, 190, 90, 0.35) 45%, rgba(255, 190, 90, 0));
+    mix-blend-mode: screen;
+  }
+  .wl--star {
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #fff, rgba(255, 244, 205, 0.6) 40%, rgba(255, 244, 205, 0));
+  }
+  .wl__steam { position: absolute; overflow: visible; }
+  .wl__steam path {
+    fill: none;
+    stroke: #cdbfa6;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 26 74;
+    animation: world-steam 3.6s linear infinite;
+    opacity: 0.8;
+  }
+  .wl__steam path:nth-child(2) { animation-delay: -1.2s; }
+  .wl__steam path:nth-child(3) { animation-delay: -2.4s; }
+  @keyframes world-steam { from { stroke-dashoffset: 26; } to { stroke-dashoffset: -74; } }
+
+  .world-on .world__flash {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .world-on .world__hint {
+    display: block;
+    position: absolute;
+    z-index: 25;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(255, 253, 247, 0.92);
+    color: #16264a;
+    pointer-events: none;
+  }
+}
